@@ -17,7 +17,7 @@
 :root{--bg:#0a1426;--bg2:#101d33;--line:#22314c;--ink:#f3ecdf;--sub:#a99d86;--gold:#d8b46a;--gold2:#f1d796}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",-apple-system,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 :root{--k:1;--tile:calc(clamp(64px,12vw + 26px,150px) * var(--k));--fs:calc(clamp(12px,0.9vw + 9.5px,17px) * min(var(--k),1.25));--gem:calc(clamp(52px,5vw + 36px,90px) * min(var(--k),1.3))}
 .wrap{max-width:1500px;margin:0 auto;padding:0 max(4vw,14px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -46,6 +46,7 @@ body.editing .editnote{display:block}
   </div>
   <div class="bar">
     <input id="q" class="search" type="search" placeholder="앱 찾기 — 예: 후불, 발주, 구로">
+    <button class="tb go" id="addTop">+ 앱 추가</button>
     <button class="tb" id="editBtn">편집</button>
     <button class="tb drv" id="driveBtn">운전 모드</button>
   </div>
@@ -143,7 +144,8 @@ body.editing .addtile{display:flex}
 .upl{display:block;margin-top:8px;font-size:14px;color:var(--gold);text-decoration:underline;cursor:pointer}
 .tile,.gem{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .tile .mm{position:absolute;top:2px;left:calc(50% - min(50%,60px) + 2px);font-style:normal;font-size:11px;font-weight:800;background:var(--gold);color:#1a1408;border-radius:7px;padding:0 6px;line-height:18px}
-.pane textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;resize:vertical}
+.pane textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;resize:vertical}
+.pane input,.pane select,.pane textarea{color:var(--ink)!important}.pane textarea::placeholder,.pane input::placeholder{color:#7f7663}
 .memos{display:flex;flex-direction:column;gap:8px}
 .memo{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;color:var(--ink)}
 .memo img{width:44px;height:44px;border-radius:10px;flex:none}
@@ -185,6 +187,26 @@ body.locked .lock{display:flex}body.locked header,body.locked main,body.locked f
 .pwbox{display:grid;gap:8px;margin-top:10px}
 .pwbox input{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:16px}
 .tb.warn{color:#ff8a7a}
+.bizList{display:flex;flex-direction:column;gap:10px}
+.bizRow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:72px;padding:10px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:left}
+.bizRow:active{border-color:var(--gold);background:#2a2210}
+.bizRow b{display:block;font-size:17px}.bizRow small{color:var(--sub);font-size:13px}
+.bizRow em{font-style:normal;font-size:22px;font-weight:800;color:var(--gold2);letter-spacing:.5px;white-space:nowrap}
+.dbtns{display:flex;gap:8px}
+.dhead #drivePickBtn{border-color:#3a4a6a;color:var(--ink)}
+#pickDone{min-height:60px;padding:0 26px;border-radius:18px;border:0;background:var(--gold);color:#1a1408;font-size:20px;font-weight:800}
+.plist{display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+.prow.on{border-color:var(--gold)}
+.prow img{width:52px;height:52px;border-radius:12px;flex:none}
+.prow span{flex:1;font-size:18px;font-weight:800}
+.prow button{min-height:50px;min-width:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:17px;font-weight:800}
+.prow button:disabled{opacity:.3}
+.prow .in{background:var(--gold);color:#1a1408;border-color:var(--gold);padding:0 14px}
+.prow .out{color:#ff8a7a;border-color:#ff8a7a55;padding:0 14px}
+.psep{margin:20px 0 10px;color:var(--sub);font-weight:800}
+@media(max-width:560px){.bar{flex-wrap:wrap}.bar .search{flex:1 1 100%}.bar .tb{flex:1}}
+.tile.flash img{animation:fl 1.4s 2}@keyframes fl{50%{box-shadow:0 0 0 4px var(--gold),0 0 26px var(--gold)}}
 .gem{width:calc(var(--gem) + 16px)!important}.gem span{white-space:nowrap;font-size:min(var(--fs),15px)!important}.gems .tile img,.gem img{width:var(--gem)!important;max-width:var(--gem)!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover;border-radius:16px;box-shadow:0 0 0 2px var(--gold),0 0 16px #d8b46a66!important}
 .syncrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px}
 #bkState{flex:1 1 90px;color:var(--sub)}
@@ -204,6 +226,12 @@ body.locked .lock{display:flex}body.locked header,body.locked main,body.locked f
   <div class="row"><button class="tb" id="sTest">열어 보기</button><button class="tb" id="sCancel">취소</button><button class="tb go" id="sSave">저장</button></div>
   <div class="row"><button class="tb warn" id="sDel">숨기기</button></div>
 </div></div>
+<div class="sheet" id="bizSheet"><div class="pane">
+  <div class="hd"><img id="bizIcon" alt=""><h3>매장 사업자번호</h3></div>
+  <p style="color:var(--sub);font-size:14px;margin:6px 0 12px">번호를 누르면 바로 복사돼요</p>
+  <div id="bizList" class="bizList"></div>
+  <div class="row"><button class="tb" id="bizAll">전체 복사</button><button class="tb go" id="bizClose">닫기</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 <script>
 {
@@ -220,6 +248,8 @@ const URLS={
   "ceo-home":"https://choi-ceo-home.houseck.chatgpt.site/",
   "ops-think":"https://integrated-operations.vercel.app/",
   "hub-links":"https://githubrist.vercel.app/",
+  "biz-nums":"#biz",
+  "store-open-list":"https://openstore-self.vercel.app/",
   "team-msg":"https://warm-team-messages.houseck.chatgpt.site/",
   "staff":"https://choi-team.vercel.app/",
   "work-share":"https://store-share-seven.vercel.app/",
@@ -270,10 +300,10 @@ const SECTIONS=[
   {t:"직원 · 교육",a:[["staff","직원 관리","staff"],["holiday","직원 휴무","calendar"],["dispatch","파출 관리","people"],["dispatch-info","파출 입사 · 퇴사","people"],["interview","면접 관리","people"],["newbie","신입 교육","book"],["edu-dict","교육 사전","book"],["pack-practice","포장 연습","bag"]]},
   {t:"매장 필요 서류",s:"입사 · 퇴사 · 퍼밋",a:[["doc-contract","입사 계약서","notebook"],["doc-resign","퇴사 사직서","notebook"],["doc-permit1","퍼밋 서류 1","staff"],["doc-permit2","퍼밋 서류 2","staff"],["doc-health","보건증","card"],["doc-privacy","개인정보 동의서","notebook"]]},
   {t:"보고 · 안전",a:[["work-share","업무 공유","network"],["team-msg","필요한 업무 말","envelope"],["closing","마감 보고","card"],["sijae","시재 보고","card"],["sushi-rice","밥 보고","rice"],["sashimi-stock","사시미 보고","bag"],["fire","소방 안전","store2"],["memo","간단 메모","notebook"]]},
-  {t:"고객 · 배달",a:[["customer-sms","고객 문자","envelope"],["takeout","테이크아웃 문자","bag"],["baemin-coupang","배민쿠팡","moto"],["parking","주차 할인","card"]]},
+  {t:"고객 · 배달",a:[["customer-sms","고객 문자","envelope"],["takeout","테이크아웃 문자","bag"],["baemin-coupang","배민쿠팡","moto"],["biz-nums","사업자번호","card"],["parking","주차 할인","card"]]},
   {t:"발주 · 원가 · 로스",a:[["order","발주 관리","bag"],["order-items","발주 품목","box"],["gasan-meat","가산 고기 발주","bag"],["gogiya-veg","고기야 야채발주","bag"],["order-jongno","종로 발주","bag"],["cost","원가 계산","card"],["loss","로스 관리","notebook"]]},
   {t:"메뉴 · 조리",a:[["recipe","레시피북","book"],["rice","밥 관리","rice"],["menu","메뉴 관리","sushi"]]},
-  {t:"신규 매장 오픈 절차",s:"순서대로",a:[["ref-corp","1. 법인설립 안내","book"],["ref-nts","2. 국세청 · 사업자 안내","book"],["ref-open2","3. 개점 참고자료 2","book"],["ref-open5","4. 개점 참고자료 5","book"],["ref-open6","5. 개점 참고자료 6","book"],["ref-open7","6. 개점 참고자료 7","book"],["ref-open8","7. 개점 참고자료 8","book"],["ref-open9","8. 개점 참고자료 9","book"],["ref-moel","9. 고용노동부 · 채용 안내","book"],["ref-pos","10. POS · 태블릿 개점 가이드","notebook"],["ref-receipt","11. 영수증 출력 · 반품 매뉴얼","notebook"]]},
+  {t:"신규 매장 오픈 절차",s:"순서대로",a:[["store-open-list","신규매장 준비 리스트","k_jongno"],["ref-corp","1. 법인설립 안내","book"],["ref-nts","2. 국세청 · 사업자 안내","book"],["ref-open2","3. 개점 참고자료 2","book"],["ref-open5","4. 개점 참고자료 5","book"],["ref-open6","5. 개점 참고자료 6","book"],["ref-open7","6. 개점 참고자료 7","book"],["ref-open8","7. 개점 참고자료 8","book"],["ref-open9","8. 개점 참고자료 9","book"],["ref-moel","9. 고용노동부 · 채용 안내","book"],["ref-pos","10. POS · 태블릿 개점 가이드","notebook"],["ref-receipt","11. 영수증 출력 · 반품 매뉴얼","notebook"]]},
   {t:"참고 자료",a:[["ref-staff-orig","기존 직원관리 원본","notebook"]]},
   {t:"홀",a:["종로","가산","구로","여의도","영등포"].map(s=>["hall-"+s,s+"홀","store"])},
   {t:"주방",a:["종로","가산","구로","여의도","영등포"].map(s=>["kitchen-"+s,s+"주방",KITCHEN[s]])},
@@ -284,15 +314,15 @@ function storeApps(s){const a=[["hall-"+s,s+"홀","store"],["kitchen-"+s,s+"주�
 const GEMSEC="보석";
 const MEMO_DEF={"parking":"[매장별 주차할인 정보]\n구로 : \n여의도 : \n가산 : \n영등포 : \n종로 : "};
 const MEMO_OLD={"parking":"모든 매장 주차할인 정보 라인 따로 만들기"};
-const DRIVE_DEF=["baemin-coupang","parking","takeout","ceo-home","sijae","closing"];
-const TAGS={"team-msg":"업무말 직원 메시지 문구 따뜻한","hub-links":"허브 주소 앱주소 링크 github","parking":"주차 할인 아이파킹 iparking 가산 고기야","ref-corp":"오픈 개점 신규매장","ref-nts":"오픈 개점 신규매장 사업자등록","ref-moel":"오픈 개점 신규매장","ref-pos":"오픈 개점 신규매장","ref-receipt":"오픈 개점 신규매장","ref-open2":"오픈 신규매장","ref-open5":"오픈 신규매장","ref-open6":"오픈 신규매장","ref-open7":"오픈 신규매장","ref-open8":"오픈 신규매장","ref-open9":"오픈 신규매장","doc-contract":"근로계약서 입사 서류","doc-resign":"사직서 퇴사 서류","doc-permit1":"워킹퍼밋 비자 외국인 서류","doc-permit2":"워킹퍼밋 비자 외국인 서류","doc-health":"건강진단 보건증 서류","doc-privacy":"개인정보 서류","takeout":"포장 픽업 테이크아웃 문자","sushi-rice":"초밥밥 여의도 종로 구로 밥보고","rice":"가산 밥보고","dispatch-info":"파출정보 입사 퇴사 일용직","sashimi-stock":"구로 영등포 종로 여의도 사시미다이 재고 주방"};
+const DRIVE_DEF=["reserve-가산","reserve-종로","takeout","baemin-coupang","biz-nums","parking"];
+const TAGS={"biz-nums":"사업자번호 사업자 등록번호 배달 배민 쿠팡","store-open-list":"신규매장 오픈 개점 준비 리스트 openstore","team-msg":"업무말 직원 메시지 문구 따뜻한","hub-links":"허브 주소 앱주소 링크 github","parking":"주차 할인 아이파킹 iparking 가산 고기야","ref-corp":"오픈 개점 신규매장","ref-nts":"오픈 개점 신규매장 사업자등록","ref-moel":"오픈 개점 신규매장","ref-pos":"오픈 개점 신규매장","ref-receipt":"오픈 개점 신규매장","ref-open2":"오픈 신규매장","ref-open5":"오픈 신규매장","ref-open6":"오픈 신규매장","ref-open7":"오픈 신규매장","ref-open8":"오픈 신규매장","ref-open9":"오픈 신규매장","doc-contract":"근로계약서 입사 서류","doc-resign":"사직서 퇴사 서류","doc-permit1":"워킹퍼밋 비자 외국인 서류","doc-permit2":"워킹퍼밋 비자 외국인 서류","doc-health":"건강진단 보건증 서류","doc-privacy":"개인정보 서류","takeout":"포장 픽업 테이크아웃 문자","sushi-rice":"초밥밥 여의도 종로 구로 밥보고","rice":"가산 밥보고","dispatch-info":"파출정보 입사 퇴사 일용직","sashimi-stock":"구로 영등포 종로 여의도 사시미다이 재고 주방"};
 const BASE=[];// {id,name,ic,home}
 GEMS.forEach(g=>BASE.push({id:g[0],name:g[1],ic:g[2],home:GEMSEC}));
 SECTIONS.forEach(s=>(s.a||[]).forEach(r=>{if(!BASE.some(b=>b.id===r[0]))BASE.push({id:r[0],name:r[1],ic:r[2],home:s.t})}));
 STORES.forEach(st=>storeApps(st).forEach(r=>{if(!BASE.some(b=>b.id===r[0]))BASE.push({id:r[0],name:r[1],ic:r[2],home:null})}));
 const K={over:"ksaHub.over.v1",custom:"ksaHub.custom.v1",size:"ksaHub.size",store:"ksaHub.store",recent:"ksaHub.recent"};
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
-const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("저장 공간이 부족해요")}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("저장 공간이 부족해요 — 사진 아이콘을 줄여 주세요");return false}};
 let over=ld(K.over,{}),custom=ld(K.custom,[]),size=ld(K.size,1),store=ld(K.store,"구로"),editing=false;
 if(!STORES.includes(store))store="구로";
 {const o=over.parking;const T="[매장별 주차할인 정보]\n구로 : \n여의도 : \n가산 : \n영등포 : \n종로 : ";
@@ -313,15 +343,34 @@ const SIZES=[.78,1,1.28,1.6];
 function applySize(){document.documentElement.style.setProperty("--k",SIZES[size]);
   document.querySelectorAll("#sizes button").forEach(b=>b.classList.toggle("on",+b.dataset.size===size))}
 let driving=ld("ksaHub.drive",false);
+let drivePick=false;
+const dOrder=()=>ld("ksaHub.driveOrder",[]);
+function driveList(){const o=dOrder();return allApps().filter(a=>a.drive&&a.url&&!a.hidden).sort((x,y)=>{const i=o.indexOf(x.id),j=o.indexOf(y.id);return (i<0?999:i)-(j<0?999:j)})}
+function setDrive(id,on){const cur=driveList().map(a=>a.id);const c=custom.find(x=>x.id===id);if(c){c.drive=on;sv(K.custom,custom)}else{over[id]={...(over[id]||{}),drive:on};sv(K.over,over)}
+  let o=cur.filter(x=>x!==id);if(on)o.push(id);sv("ksaHub.driveOrder",o);markChanged()}
+function moveDrive(id,d){const L=driveList().map(a=>a.id),i=L.indexOf(id),j=i+d;if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];sv("ksaHub.driveOrder",L);markChanged();renderDrive()}
 function renderDrive(){
-  const pin=allApps().filter(a=>a.drive&&a.url&&!a.hidden);
-  const list=pin.length?pin:ld(K.recent,[]).map(byId).filter(a=>a&&a.url&&!a.hidden).slice(0,6);
-  $("drive").innerHTML=`<div class="dhead"><b>운전 모드</b><button id="driveExit">나가기</button></div>`+
+  if(drivePick){
+    const on=driveList(),all=allApps().filter(a=>a.url&&!a.hidden&&!a.drive);
+    $("drive").innerHTML=`<div class="dhead"><b>운전 모드 앱 고르기</b><button id="pickDone">완료</button></div>
+    <p class="dnote" style="padding:0 0 10px">위: 넣은 앱 (▲▼로 순서) · 아래: 넣을 수 있는 앱</p>
+    <div class="plist">${on.map((a,i)=>`<div class="prow on"><img src="${src(a.ic)}" alt=""><span>${esc(a.name)}</span><button data-mv="${esc(a.id)}" data-d="-1" ${i?"":"disabled"}>▲</button><button data-mv="${esc(a.id)}" data-d="1" ${i<on.length-1?"":"disabled"}>▼</button><button class="out" data-off="${esc(a.id)}">빼기</button></div>`).join("")||'<p class="dnote">아직 넣은 앱이 없어요</p>'}</div>
+    <div class="psep">넣을 수 있는 앱</div>
+    <div class="plist">${all.map(a=>`<div class="prow"><img src="${src(a.ic)}" alt=""><span>${esc(a.name)}</span><button class="in" data-on="${esc(a.id)}">+ 넣기</button></div>`).join("")}</div>`;
+    $("pickDone").onclick=()=>{drivePick=false;renderDrive();scrollTo(0,0)};
+    $("drive").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+      if(b.dataset.on){setDrive(b.dataset.on,true);renderDrive();toast("넣었어요")}
+      else if(b.dataset.off){setDrive(b.dataset.off,false);renderDrive();toast("뺐어요")}
+      else if(b.dataset.mv)moveDrive(b.dataset.mv,+b.dataset.d)};
+    return}
+  const list=driveList();
+  $("drive").onclick=null;
+  $("drive").innerHTML=`<div class="dhead"><b>운전 모드</b><span class="dbtns"><button id="drivePickBtn">앱 고르기</button><button id="driveExit">나가기</button></span></div>`+
    (list.length?`<div class="dgrid">${list.map(a=>`<a class="dt" href="${esc(a.url)}" data-id="${esc(a.id)}"><img src="${src(a.ic)}" alt=""><span>${esc(a.name)}</span></a>`).join("")}</div>`
-   :`<p class="dempty">아직 넣은 앱이 없어요.<br>나가기 → 앱을 꾹 눌러 '운전 모드에 넣기'를 켜 주세요.</p>`)+
-   (pin.length?"":list.length?`<p class="dnote">자주 쓴 앱이 보이고 있어요. 원하는 앱만 넣으려면 꾹 눌러 '운전 모드에 넣기'를 켜세요.</p>`:"")+
+   :`<p class="dempty">아직 넣은 앱이 없어요.<br>위의 '앱 고르기'를 눌러 넣어 주세요.</p>`)+
    `<p class="dwarn">주행 중 조작은 위험해요. 신호 대기·정차 중에만 눌러 주세요.</p>`;
   $("driveExit").onclick=()=>{driving=false;sv("ksaHub.drive",false);render()};
+  $("drivePickBtn").onclick=()=>{drivePick=true;renderDrive();scrollTo(0,0)};
 }
 function render(){
   document.body.classList.toggle("driving",driving);if(driving){renderDrive();return}
@@ -375,7 +424,7 @@ $("sTest").onclick=()=>{const u=fixUrl($("sUrl").value);if(!u){toast("주소를 
 $("sSave").onclick=()=>{
   const name=$("sName").value.trim(),url=fixUrl($("sUrl").value),sec=$("sSec").value,memo=$("sMemo").value.trim(),drive=$("sDrive").checked;
   if(!name){toast("앱 이름을 넣어 주세요");$("sName").focus();return}
-  if(!cur){custom.push({id:"c"+Date.now().toString(36),name,url,ic:pickIc,sec,memo,drive});sv(K.custom,custom);toast("앱을 추가했어요")}
+  if(!cur){const nc={id:"c"+Date.now().toString(36),name,url,ic:pickIc,sec,memo,drive};custom.push(nc);if(!sv(K.custom,custom)){custom.pop();return}toast("「"+name+"」을 "+(sec===GEMSEC?"보석 자리":sec)+"에 추가했어요");setTimeout(()=>{const el=document.querySelector('[data-id="'+nc.id+'"]');if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash")}},80)}
   else{const c=custom.find(x=>x.id===cur);
     if(c){Object.assign(c,{name,url,ic:pickIc,sec,memo,drive});sv(K.custom,custom)}
     else{const b=BASE.find(x=>x.id===cur);over[cur]={...(over[cur]||{}),name,url,ic:pickIc,memo,drive};if(b.home!==null)over[cur].sec=sec;sv(K.over,over)}
@@ -407,16 +456,17 @@ document.addEventListener("pointerup",lpCancel);document.addEventListener("point
 document.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-lpX)>10||Math.abs(e.clientY-lpY)>10)lpCancel()});
 document.addEventListener("contextmenu",e=>{if(e.target.closest("[data-id]"))e.preventDefault()});
 $("driveBtn").onclick=()=>{driving=true;editing=false;$("q").value="";sv("ksaHub.drive",true);render();scrollTo(0,0)};
+$("addTop").onclick=()=>openSheet(null,"나의 하루");
 $("editBtn").onclick=()=>{editing=!editing;$("q").value="";render();if(editing)toast("아이콘을 누르면 이름·주소를 바꿀 수 있어요")};
 $("q").addEventListener("input",render);
 $("fsBtn").onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){toast("이 기기에서는 전체화면이 안 돼요")}};
-const bkText=()=>"KSA허브백업:"+JSON.stringify({over,custom,size,pw:ld("ksaHub.pw",null)});
+const bkText=()=>"KSA허브백업:"+JSON.stringify({over,custom,size,pw:ld("ksaHub.pw",null),driveOrder:ld("ksaHub.driveOrder",[])});
 async function doBackup(){const txt=bkText();
   if(navigator.share){try{await navigator.share({title:"KSA 허브 백업",text:txt});meta.b=Date.now();sv("ksaHub.meta",meta);bkState();toast("백업을 보냈어요");return}catch(e){if(e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(txt);meta.b=Date.now();sv("ksaHub.meta",meta);bkState();toast("백업 복사됨 — 카톡 나와의 채팅에 붙여넣기")}catch(e){$("io").value=txt;toast("아래 칸의 글을 길게 눌러 복사하세요")}}
 $("exp").onclick=doBackup;$("bkTop").onclick=doBackup;
 function applyBackup(raw){try{raw=String(raw).trim();const i=raw.indexOf("{");if(i<0)throw 0;const d=JSON.parse(raw.slice(i));if(typeof d!=="object"||!d)throw 0;
-  if(d.over)over=d.over;if(Array.isArray(d.custom))custom=d.custom;if(d.size!==undefined)size=d.size;if(d.pw)sv("ksaHub.pw",d.pw);sv(K.over,over);sv(K.custom,custom);sv(K.size,size);
+  if(d.over)over=d.over;if(Array.isArray(d.custom))custom=d.custom;if(d.size!==undefined)size=d.size;if(d.pw)sv("ksaHub.pw",d.pw);if(Array.isArray(d.driveOrder))sv("ksaHub.driveOrder",d.driveOrder);sv(K.over,over);sv(K.custom,custom);sv(K.size,size);
   meta.t=meta.b=Date.now();sv("ksaHub.meta",meta);$("io").value="";
 applySize();render();bkState();toast("백업을 불러왔어요");return true}catch(e){toast("백업 글이 아니에요 — 다시 복사해 주세요");return false}}
 async function loadFromClip(){try{const t=await navigator.clipboard.readText();if(!t){toast("카톡에서 백업 글을 먼저 복사해 주세요");return}applyBackup(t)}catch(e){const d=document.querySelector("footer details");d.open=true;d.scrollIntoView({behavior:"smooth"});setTimeout(()=>$("io").focus(),400);toast("이 칸에 길게 눌러 붙여넣고 가져오기를 누르세요")}}
@@ -451,6 +501,16 @@ $("pwSave").onclick=()=>{const o=$("pwOld").value.trim(),n=$("pwNew").value.trim
   sv("ksaHub.pw",PH("ksa:"+n));$("pwOld").value=$("pwNew").value="";markChanged();toast("비밀번호를 바꿨어요 — 백업하면 다른 기기에도 옮겨져요")};
 $("lockNow").onclick=()=>{sv("ksaHub.unlock",0);try{sessionStorage.removeItem("ksaHub.ok")}catch(e){}showLock()};
 if(!unlocked())showLock();
+
+// ---- 매장 사업자번호 (배달 실수 처리용)
+const BIZ=[["구로","최우영스시","383-86-00307"],["여의도","최우영스시야","272-88-02858"],["영등포","최우영수산","472-81-01843"],["가산","최우영고기야","230-87-03157"],["종로","최우영스시야","594-88-03719"]];
+async function cp(txt){try{await navigator.clipboard.writeText(txt)}catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(_){}ta.remove()}}
+function openBiz(){$("bizIcon").src=IC.card;$("bizList").innerHTML=BIZ.map((b,i)=>`<button class="bizRow" data-biz="${i}"><span><b>${b[0]}</b><small>${b[1]}</small></span><em>${b[2]}</em></button>`).join("");$("bizSheet").classList.add("open")}
+$("bizList").addEventListener("click",async e=>{const b=e.target.closest("[data-biz]");if(!b)return;const x=BIZ[+b.dataset.biz];await cp(x[2]);if(navigator.vibrate)navigator.vibrate(30);toast(x[0]+" "+x[1]+" 사업자번호 복사됨")});
+$("bizAll").onclick=async()=>{await cp(BIZ.map(b=>b[0]+" "+b[1]+"\n"+b[2]).join("\n"));toast("전체 복사됨")};
+$("bizClose").onclick=()=>$("bizSheet").classList.remove("open");
+$("bizSheet").addEventListener("click",e=>{if(e.target.id==="bizSheet")$("bizSheet").classList.remove("open")});
+document.addEventListener("click",e=>{const t=e.target.closest('[data-id="biz-nums"]');if(!t||editing)return;e.preventDefault();e.stopImmediatePropagation();remember("biz-nums");openBiz()},true);
 // ---- 앱 설치 · 전체화면
 let deferredPrompt=null;
 const standalone=()=>matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: standalone)").matches||navigator.standalone;
